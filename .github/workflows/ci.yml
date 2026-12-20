@@ -3,8 +3,19 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  build-and-test:
-    runs-on: macos-14
+  windows-tests:
+    # Shared logic, controller mapping, settings and WebSocket tests, run with Mono on Linux.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Mono
+        run: sudo apt-get update && sudo apt-get install -y mono-devel
+      - name: Test shared logic and WebSocket interoperability
+        run: ./windows/test.sh
+  macos-build:
+    # The Mac app needs Swift and AppKit; the Windows zip is cross-built with Mono's csc.
+    runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -12,7 +23,5 @@ jobs:
         run: ./macos/build-app.sh --no-install
       - name: Install Mono
         run: brew install mono
-      - name: Test shared logic and WebSocket interoperability
-        run: ./windows/test.sh
       - name: Build Windows distribution
         run: ./windows/build.sh
