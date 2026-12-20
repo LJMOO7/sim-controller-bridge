@@ -20,7 +20,7 @@ Clone this repo alongside [2026CampClaude](https://github.com/LJMOO7/2026CampCla
 
 The bridge enables Teleop when it connects to a newly started sim. Disable it before configuring inputs if needed. Quit other bridge instances before connecting: only one WebSocket client can use the simulator at a time. Replays and `-PheadlessSim` disable live HAL extensions by default.
 
-The robot serves its field picker on port 5800. The page source and browser keyboard tests live in [field-picker](https://github.com/LJMOO7/field-picker). The robot downloads a pinned copy before deployment or simulation; the robot-side joystick mappings stay in [2026CampClaude](https://github.com/LJMOO7/2026CampClaude). No submodule or bridge source is required to build or deploy the robot.
+The robot serves its field pather on port 5800. The page source and browser keyboard tests live in [field-pather](https://github.com/LJMOO7/field-pather). The robot downloads a pinned copy before deployment or simulation; the robot-side joystick mappings stay in [2026CampClaude](https://github.com/LJMOO7/2026CampClaude). No submodule or bridge source is required to build or deploy the robot.
 
 ## Tests
 
