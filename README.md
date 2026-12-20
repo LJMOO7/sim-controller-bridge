@@ -30,4 +30,4 @@ For Team 1208 end-to-end integration, start its simulator and run `./windows/tes
 
 ## Source history
 
-Extracted from `LJMOO7/2026CampClaude` at commit `778eb17a34a4816f9dfd9a52e12ecf297c25932d`. The history of both original bridge directories is preserved, with paths renamed to `macos/` and `windows/`. Original robot instructions remain in the [team guide](https://github.com/LJMOO7/2026CampClaude/blob/main/docs/1208-Demo-Bot-Documentation.html).
+Extracted from `LJMOO7/2026CampClaude` at commit `778eb17a34a4816f9dfd9a52e12ecf297c25932d`. The history of both original bridge directories is preserved, with paths renamed to `macos/` and `windows/`. Original robot instructions remain in the [team guide](https://github.com/LJMOO7/1208-robot-documentation).
