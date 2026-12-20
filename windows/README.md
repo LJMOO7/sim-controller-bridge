@@ -1,6 +1,6 @@
 # Sim Controller Bridge for Windows
 
-The Windows version of [`tools/sim-controller-bridge`](../sim-controller-bridge) (macOS). It feeds game controllers and the keyboard into the WPILib robot simulator over its WebSocket server, and acts as the simulator's Driver Station.
+The Windows version of [`macos`](../macos) (macOS). It feeds game controllers and the keyboard into the WPILib robot simulator over its WebSocket server, and acts as the simulator's Driver Station.
 
 On Windows, the app lives in the system tray, like the menu bar on macOS: **click its icon by the clock** (or under the **^** arrow, where Windows puts new tray icons) to open the pop-up, and click anywhere else (or press Esc) to hide it. The tray icon shows the robot's state the same way the menu bar icon does: filled when enabled, outlined when disabled, slashed when no simulator is running.
 
@@ -76,9 +76,9 @@ There's no Permissions window, because Windows doesn't need any. `keyboardApps` 
 ## Build and test (from macOS, with Mono)
 
 ```bash
-tools/sim-controller-bridge-windows/build.sh        # -> build/Sim Controller Bridge (Windows).zip
-tools/sim-controller-bridge-windows/test.sh         # shared logic tests
-tools/sim-controller-bridge-windows/test.sh --sim   # also drives a running robot sim
+windows/build.sh        # -> build/Sim Controller Bridge (Windows).zip
+windows/test.sh         # shared logic tests
+windows/test.sh --sim   # also drives a running robot sim
 ```
 
 `src/Core.cs` holds everything that doesn't depend on Windows (settings, messages, slots, keyboard mapping, window layouts and the simulator connection), so the tests can run on a Mac. The `--sim` tests use that connection to drive the real robot code and check its motor setpoints. Quit any other bridge first, and turn off the sim GUI's DS.

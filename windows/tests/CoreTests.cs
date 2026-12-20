@@ -1,4 +1,4 @@
-// Tests for Core.cs. Runs on any OS with Mono:  tools/sim-controller-bridge-windows/test.sh
+// Tests for Core.cs. Runs on any OS with Mono:  windows/test.sh
 // Pass --sim to also drive a running robot simulator (see SimTests).
 
 using System;

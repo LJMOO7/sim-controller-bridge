@@ -1,6 +1,6 @@
 // Sim Controller Bridge for Windows: feeds game controllers and the keyboard
 // into a WPILib robot simulator, and acts as its Driver Station. The Windows
-// version of tools/sim-controller-bridge (macOS); same settings and features.
+// version of macos (macOS); same settings and features.
 //
 // Its system tray icon opens a pop-up with everything the macOS menu bar menu
 // has. Settings and window layouts live in %APPDATA%\Sim Controller Bridge.
@@ -10,7 +10,7 @@
 // In the sim GUI, click DS > "Turn off DS": the GUI's own Driver Station
 // rewrites every joystick on every frame, which would erase this app's input.
 //
-// Build (from macOS or Linux with Mono): tools/sim-controller-bridge-windows/build.sh
+// Build (from macOS or Linux with Mono): windows/build.sh
 
 using System;
 using System.IO;

@@ -46,8 +46,8 @@
 // Permissions (System Settings > Privacy & Security): Input Monitoring (read
 // the keyboard) and Accessibility (catch keys). The menu shows what's missing.
 //
-// Build the app: tools/sim-controller-bridge/build-app.sh (installs into /Applications).
-// Or run from Terminal: swift tools/sim-controller-bridge/SimControllerBridge.swift
+// Build the app: macos/build-app.sh (installs into /Applications).
+// Or run from Terminal: swift macos/SimControllerBridge.swift
 
 import AppKit
 import Foundation

@@ -2,7 +2,7 @@
 # Builds the Windows version of Sim Controller Bridge from macOS or Linux, using Mono's
 # C# compiler. Output: build/Sim Controller Bridge (Windows).zip with the .exe and SDL2.dll.
 # It runs on Windows 10/11 with the built-in .NET Framework 4.8; nothing to install.
-# Usage: tools/sim-controller-bridge-windows/build.sh
+# Usage: windows/build.sh
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"

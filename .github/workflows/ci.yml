@@ -1,0 +1,18 @@
+name: Bridge CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build macOS app without installing
+        run: ./macos/build-app.sh --no-install
+      - name: Install Mono
+        run: brew install mono
+      - name: Test shared logic and WebSocket interoperability
+        run: ./windows/test.sh
+      - name: Build Windows distribution
+        run: ./windows/build.sh

@@ -1,10 +1,14 @@
 #!/bin/bash
 # Builds "Sim Controller Bridge.app" (a menu bar app) and installs it in /Applications.
-# Usage: tools/sim-controller-bridge/build-app.sh
+# Usage: macos/build-app.sh [--no-install]
 #
 # After a rebuild, macOS asks again for Input Monitoring and Accessibility,
 # because the app's signature changes. The app prompts for them on launch.
 set -euo pipefail
+
+if [ "${1:-}" != "" ] && [ "$1" != "--no-install" ]; then
+  echo "Usage: $0 [--no-install]" >&2; exit 2
+fi
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 NAME="Sim Controller Bridge"
@@ -46,6 +50,11 @@ PLIST
 
 # Ad-hoc signature so macOS can remember the permissions you grant.
 codesign --force --sign - "$APP"
+
+if [ "${1:-}" = "--no-install" ]; then
+  echo "Built: $APP"
+  exit 0
+fi
 
 echo "Installing to $DEST ..."
 # Quit a running copy first (including the older "FRC Controller Bridge"), so it can be replaced.

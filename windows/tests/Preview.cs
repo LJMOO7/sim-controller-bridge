@@ -1,5 +1,5 @@
 // Renders the pop-up to PNG files, to check its look without Windows:
-//   tools/sim-controller-bridge-windows/preview.sh  -> build/preview-*.png
+//   windows/preview.sh  -> build/preview-*.png
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;

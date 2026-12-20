@@ -3,7 +3,7 @@
 // itself reacts, through its motor controller setpoints. Start the sim first
 // (headless is fine; with the sim GUI, turn its DS off), quit any other
 // bridge, then:
-//   tools/sim-controller-bridge-windows/test.sh --sim
+//   windows/test.sh --sim
 
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ static class SimTests
   // keeps the newest value of every field the sim reports.
   class Probe : IDisposable
   {
-    public readonly SimConnection Sim = new SimConnection(() => "ws://localhost:3300/wpilibws");
+    public readonly SimConnection Sim = new SimConnection(() => Environment.GetEnvironmentVariable("SIMULATOR_URL") ?? "ws://localhost:3300/wpilibws");
     readonly Dictionary<string, Dictionary<string, object>> state = new Dictionary<string, Dictionary<string, object>>();
     readonly Thread sender;
     volatile bool running = true;
@@ -41,7 +41,7 @@ static class SimTests
         }
       };
       Sim.Start();
-      CoreTests.Wait(() => Sim.Connected, "connects to the sim at ws://localhost:3300", 15000);
+      CoreTests.Wait(() => Sim.Connected, "connects to the configured simulator", 15000);
       sender = new Thread(() =>
       {
         while (running)
@@ -125,6 +125,10 @@ static class SimTests
   // Earlier runs can leave the robot in slow mode: drive forward and switch it off if needed.
   static void FullSpeedForward(Probe p)
   {
+    // The robot requires centered sticks after reconnecting/enabling. Send several
+    // neutral 50 Hz frames before asking it to move, as a driver would.
+    p.Pad = new JoystickState();
+    Thread.Sleep(300);
     var forward = new JoystickState();
     forward.Axes[1] = -1;
     p.Pad = forward;
@@ -168,7 +172,10 @@ static class SimTests
       double v = p.Value(Drive, "<Setpoint");
       Check.True(Math.Abs(v) < 0.1, "no drive command while disabled (got " + v + ")");
       p.Enabled = true;
-      p.WaitFor(() => Math.Abs(p.Value(Drive, "<Setpoint")) > 4.0, "drives once enabled again");
+      Thread.Sleep(300);
+      Check.True(Math.Abs(p.Value(Drive, "<Setpoint")) < 0.1, "held stick stays blocked across enable");
+      FullSpeedForward(p);
+      p.WaitFor(() => Math.Abs(p.Value(Drive, "<Setpoint")) > 4.0, "drives after centering and moving the stick again");
     }
   }
 }

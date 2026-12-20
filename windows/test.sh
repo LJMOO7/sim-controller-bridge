@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs the Windows bridge's shared-logic tests on this machine with Mono.
-# Usage: tools/sim-controller-bridge-windows/test.sh [--sim]
+# Usage: windows/test.sh [--sim]
 #   --sim  also drives a robot simulator that's already running (./gradlew simulateJava)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
