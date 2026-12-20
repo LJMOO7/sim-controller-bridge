@@ -22,6 +22,7 @@ jobs:
       - name: Build macOS app without installing
         run: ./macos/build-app.sh --no-install
       - name: Install Mono
-        run: brew install mono
+        # The icon is drawn with System.Drawing, which needs libgdiplus.
+        run: brew install mono mono-libgdiplus
       - name: Build Windows distribution
-        run: ./windows/build.sh
+        run: DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib" ./windows/build.sh
